@@ -1,52 +1,76 @@
 # Site sobre o Rock Nacional
 
-Projeto de HTML/CSS/JavaScript desenvolvido para a disciplina de Linguagem de Script para Web (IFTM - Campus Uberaba Parque Tecnológico, 2026).
+Projeto de HTML, CSS e JavaScript desenvolvido para a disciplina de Linguagem de Script para Web (IFTM - Campus Uberaba Parque Tecnológico, 2026).
 
 * **Tema escolhido:** Rock Nacional (Punk Rock, Hardcore e Crossover Thrash)
 * **Site publicado (GitHub Pages):** https://fermagon.github.io/Rock-Nacional/
 
-## Páginas do Projeto
-* **Início (`index.html`):** Página principal com destaques de bandas brasileiras da cena underground e dados estruturados (Schema.org).
-* **Estilos (`estilos.html`):** Tabela cronológica com décadas, características e bandas representativas do rock.
-* **Catálogo (`bandas.html`):** Catálogo interativo alimentado por JSON externo, com busca, filtros, ordenação, estatísticas dinâmicas e sistema de favoritos.
-* **Contato (`contato.html`):** Formulário para envio de mensagens e sugestões de bandas.
+---
 
-## Funcionalidades Implementadas (JavaScript & JSON)
-* **Base de dados externa (`dados.json`):** 12 bandas catalogadas com dados tipados (números, booleanos, arrays e objetos aninhados).
-* **Consumo assíncrono (`catalogo.js`):** Carregamento via `fetch` com `async/await`, verificação de status HTTP (`response.ok`) e tratamento de erros na interface.
-* **Renderização segura:** Criação dinâmica de cards utilizando `<template>` e `textContent` (sem uso de `innerHTML` com dados externos).
-* **Filtros e ordenação:** Busca por texto (nome, cidade ou tag), filtro por categoria gerado dinamicamente a partir dos dados e ordenação por nome ou ano de formação.
-* **Estatísticas em tempo real:** Resumo calculado com `Array.prototype.reduce()` exibindo total de bandas exibidas, ano médio de formação, banda mais antiga e mais recente conforme os filtros aplicados.
-* **Persistência local:** Sistema de favoritos salvo com `JSON.stringify` no `localStorage` e restaurado automaticamente ao abrir a página.
-* **Acessibilidade:** Contador dinâmico com `aria-live="polite"` e feedback visual quando nenhum resultado corresponde à busca.
+## Páginas do Projeto
+* **Início (`index.html`):** Página principal com destaques de bandas brasileiras da cena underground, alternância de tema e dados estruturados (Schema.org).
+* **Estilos (`estilos.html`):** Tabela cronológica com décadas, características e bandas representativas do rock.
+* **Catálogo (`bandas.html`):** Catálogo interativo alimentado por JSON externo, com busca, botões de filtro por estilo, ordenação, estatísticas dinâmicas, favoritos e modal de detalhes.
+* **Contato (`contato.html`):** Formulário interativo com validação nativa e customizada em tempo real.
+
+---
+
+## Funcionalidades Implementadas (HTML, CSS, JavaScript & JSON)
+
+### Interface Global, Navegação e Tema (`global.js` & `style.css`)
+* **Navegação acessível:** Menu consistente em todas as páginas indicando a rota atual com `aria-current="page"`.
+* **Menu responsivo:** Botão hambúrguer nativo para telas menores controlado via `aria-expanded` e atributo `hidden` (sem dependências externas).
+* **Tema Claro / Escuro:** Alternância dinâmica usando variáveis CSS (`:root` e `[data-tema="claro"]`) com preferência salva e restaurada via `localStorage`.
+
+### Catálogo Interativo e Modal (`catalogo.js` & `dados.json`)
+* **Base de dados externa (`dados.json`):** 12 bandas catalogadas com dados tipados (números, booleanos, arrays, caminhos de imagem, descrições e objetos aninhados).
+* **Consumo assíncrono:** Carregamento via `fetch` com `async/await`, verificação de status HTTP (`response.ok`) e tratamento visual de falhas.
+* **Renderização segura e `data-*`:** Criação dinâmica de cards utilizando `<template>`, `textContent` e atributos `data-id`, `data-categoria` e `data-ano`.
+* **Filtros por botões (`dataset`) e ordenação:** Botões de categoria gerados dinamicamente que filtram usando `dataset` e classe `.ativa` (`aria-pressed`), combinados com busca textual e ordenação por nome ou ano.
+* **Modal de detalhes (`<dialog>`):** Janela modal nativa `<dialog>` exibindo foto, metadados e história da banda selecionada, atualizando `src` e `alt` dinamicamente com `setAttribute`.
+* **Estatísticas em tempo real:** Resumo calculado com `Array.prototype.reduce()` exibindo total de bandas, ano médio de formação, banda mais antiga e mais recente.
+* **Funcionalidade Extra — Sistema de Favoritos Persistente:** Permite favoritar/desfavoritar bandas com estado salvo em `localStorage` (`JSON.stringify`) e filtro exclusivo para exibir apenas as favoritas.
+
+### Formulário Validado (`contato.js`)
+* **Validação completa:** Uso de atributos HTML5 (`required`, `minlength`, `min`, `max`, `pattern`) aliados à validação via JavaScript (`ValidityState`), marcação de acessibilidade com `aria-invalid="true"` e mensagens de erro/sucesso exibidas diretamente na tela com `aria-live="polite"`.
+
+---
 
 ## Estrutura de Arquivos
 ```text
 Rock-Nacional/
 ├── index.html       # Página inicial
 ├── estilos.html     # Linha do tempo dos estilos
-├── bandas.html      # Catálogo interativo
-├── contato.html     # Formulário de contato
-├── style.css        # Folha de estilos global e responsiva
-├── catalogo.js      # Lógica de carregamento, filtros, reduce e localStorage
+├── bandas.html      # Catálogo interativo e modal <dialog>
+├── contato.html     # Formulário de contato com validação
+├── style.css        # Folha de estilos global, variáveis de tema e responsividade
+├── global.js        # Controle do menu responsivo e tema claro/escuro
+├── catalogo.js      # Lógica de fetch, filtros via dataset, reduce, dialog e favoritos
+├── contato.js       # Validação acessível do formulário de contato
 ├── dados.json       # Base de dados das bandas
 └── README.md        # Documentação do projeto
 ```
 
+---
+
 ## Tecnologias Utilizadas
-* HTML5 Semântico
-* CSS3 (Flexbox, Grid e Media Queries)
-* JavaScript (ES6+, Fetch API, DOM Templates, LocalStorage)
+* HTML5 Semântico (`<dialog>`, `<template>`, atributos ARIA)
+* CSS3 (Variáveis CSS, Flexbox, Grid e Media Queries)
+* JavaScript ES6+ (Fetch API, `async/await`, DOM Manipulation, `dataset`, `ValidityState`, `localStorage`)
 * JSON & Schema.org (JSON-LD)
 
-## Validação W3C
-<img width="971" height="663" alt="site aprovado" src="https://github.com/user-attachments/assets/01e6eb4d-8c4c-451e-a95e-0efa601d4fa0" />
+---
 
-## Lighthouse (celular) antes
-<img width="747" height="158" alt="SEO - ANTES" src="https://github.com/user-attachments/assets/c60b10c0-cefc-4cc4-9c62-15da579e353d" />
+## Validações e Auditorias
 
-## Lighthouse (celular) depois
-<img width="781" height="163" alt="SEO - DEPOIS" src="https://github.com/user-attachments/assets/1032d47a-cd80-4696-afdf-dafa82d91c78" />
+### Validação W3C (HTML5)
+<img width="971" height="663" alt="Validação W3C sem erros ou avisos" src="https://github.com/user-attachments/assets/01e6eb4d-8c4c-451e-a95e-0efa601d4fa0" />
 
-## Validação JSON-LD
-<img width="1920" height="874" alt="aprovado" src="https://github.com/user-attachments/assets/84631614-90c5-44d1-8e77-b992500e7168" />
+### Lighthouse (Mobile) — Antes
+<img width="747" height="158" alt="Lighthouse antes das otimizações" src="https://github.com/user-attachments/assets/c60b10c0-cefc-4cc4-9c62-15da579e353d" />
+
+### Lighthouse (Mobile) — Depois
+<img width="781" height="163" alt="Lighthouse depois das otimizações" src="https://github.com/user-attachments/assets/1032d47a-cd80-4696-afdf-dafa82d91c78" />
+
+### Validação de Dados Estruturados (Schema.org / JSON-LD)
+<img width="1920" height="874" alt="Validação Schema.org CollectionPage sem erros" src="https://github.com" />
