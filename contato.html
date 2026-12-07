@@ -1,95 +1,92 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contato | Rock Nacional e Sugestão de Bandas Brasileiras</title>
-    <meta name="description" content="Entre em contato com o projeto Rock Nacional para enviar sugestões de bandas brasileiras, dúvidas ou novidades da cena punk brasileira.">
-
-    <link rel="canonical" href="https://fermagon.github.io/Rock-Nacional/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Rock Nacional" />
-    <meta property="og:title" content="Contato | Rock Nacional e Sugestão de Bandas Brasileiras" />
-    <meta property="og:description" content="Entre em contato com o projeto Rock Nacional para enviar sugestões de bandas brasileiras, dúvidas ou novidades da cena punk brasileira." />
-    <meta property="og:url" content="https://fermagon.github.io/Rock-Nacional/" />
-    <meta property="og:image" content="https://fermagon.github.io/Rock-Nacional/" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Banner do site Rock Nacional com bandas brasileiras de punk rock e crossover" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contato | Rock Nacional e Sugestão de Bandas Brasileiras" />
-    <meta name="twitter:description" content="Entre em contato com o projeto Rock Nacional para enviar sugestões de bandas brasileiras, dúvidas ou novidades da cena punk brasileira." />
-    <meta name="twitter:image" content="https://fermagon.github.io/Rock-Nacional/" />
-
-    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="shortcut icon" href="favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="manifest" href="site.webmanifest" />
-
-    <link rel="stylesheet" href="style.css">
-
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contato | Rock Nacional e Sugestão de Bandas Brasileiras","description":"Entre em contato com o projeto Rock Nacional para enviar sugestões de bandas brasileiras, dúvidas ou novidades da cena punk brasileira.","url":"https://fermagon.github.io/Rock-Nacional/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Fernando Martins"}}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato ou sugira bandas brasileiras de punk rock e crossover.">
+  <title>Contato | Rock Nacional e Sugestão de Bandas Brasileiras</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="global.js" defer></script>
+  <script src="contato.js" defer></script>
 </head>
 <body>
+  <header>
+    <div class="topo-controles">
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar entre tema claro e escuro">☀️ Tema Claro</button>
+    </div>
+    <img src="logo.webp" alt="Logotipo do site Rock Nacional" class="logo" width="850" height="250">
+    <nav class="menu" aria-label="Menu principal">
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="lista-menu">☰ Menu</button>
+      <ul id="lista-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="estilos.html">Estilos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="contato.html" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <header>
-        <img src="logo.webp" alt="Logotipo do site Rock Nacional" width="150" height="150" class="logo">
-        <nav class="menu" aria-label="Menu principal">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="estilos.html">Estilos</a></li>
-                <li><a href="bandas.html" aria-current="page">Catálogo</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-        </nav>
-    </header>
-    
-    <main class="container-contato">
-        <h1>► Entre em Contato</h1>
+  <main class="container-contato">
+    <h1>► Entre em Contato</h1>
 
-        <form class="formulario-contato" action="#" method="post">
-            <fieldset>
-                <legend>Envie sua mensagem ou sugestão de banda</legend>
+    <div id="status-formulario" class="alerta-sucesso" role="status" aria-live="polite" hidden></div>
 
-                <div class="campo">
-                    <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" required>
-                </div>
+    <form id="form-contato" class="formulario-contato" novalidate>
+      <fieldset>
+        <legend>Envie sua mensagem ou sugestão de banda</legend>
 
-                <div class="campo">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
+        <div class="campo">
+          <label for="nome">Nome *</label>
+          <input type="text" id="nome" name="nome" required minlength="3" placeholder="Digite seu nome completo" aria-describedby="erro-nome">
+          <span id="erro-nome" class="erro-campo" aria-live="polite"></span>
+        </div>
 
-                <div class="campo">
-                    <label for="assunto">Assunto</label>
-                    <select id="assunto" name="assunto" required>
-                        <option value="" disabled selected>Selecione uma opção</option>
-                        <option value="duvida">Dúvida</option>
-                        <option value="sugestao">Sugestão</option>
-                        <option value="outro">Outro</option>
-                    </select>
-                </div>
+        <div class="campo">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com" aria-describedby="erro-email">
+          <span id="erro-email" class="erro-campo" aria-live="polite"></span>
+        </div>
 
-                <div class="campo">
-                    <label for="mensagem">Mensagem</label>
-                    <textarea id="mensagem" name="mensagem" rows="6" required></textarea>
-                </div>
-            </fieldset>
+        <div class="campo">
+          <label for="assunto">Assunto *</label>
+          <select id="assunto" name="assunto" required aria-describedby="erro-assunto">
+            <option value="">Selecione uma opção</option>
+            <option value="duvida">Dúvida</option>
+            <option value="sugestao">Sugestão de Banda</option>
+            <option value="outro">Outro</option>
+          </select>
+          <span id="erro-assunto" class="erro-campo" aria-live="polite"></span>
+        </div>
 
-            <button type="submit" class="botao-enviar">Enviar mensagem</button>
-        </form>
+        <div class="campo">
+          <label for="ano-banda">Ano de formação da banda (opcional, entre 1950 e 2026)</label>
+          <input type="number" id="ano-banda" name="ano-banda" min="1950" max="2026" placeholder="Ex: 1994" aria-describedby="erro-ano">
+          <span id="erro-ano" class="erro-campo" aria-live="polite"></span>
+        </div>
 
-        <p class="link-interno">Voltar para <a href="index.html">as bandas brasileiras de punk rock e crossover thrash em destaque</a>.</p>
-    </main>
+        <div class="campo">
+          <label for="cep">CEP da cidade da banda (opcional, formato 00000-000)</label>
+          <input type="text" id="cep" name="cep" pattern="[0-9]{5}-[0-9]{3}" placeholder="Ex: 38010-000" aria-describedby="erro-cep">
+          <span id="erro-cep" class="erro-campo" aria-live="polite"></span>
+        </div>
 
-    <footer>
-        <p>&copy; 2026 Fernando Martins. Todos os direitos reservados.</p>
-    </footer>
+        <div class="campo">
+          <label for="mensagem">Mensagem *</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required minlength="10" placeholder="Escreva sua mensagem ou conte sobre a banda..." aria-describedby="erro-mensagem"></textarea>
+          <span id="erro-mensagem" class="erro-campo" aria-live="polite"></span>
+        </div>
 
+        <button type="submit" class="botao-enviar">Enviar mensagem</button>
+      </fieldset>
+    </form>
+
+    <p class="link-interno">
+      Voltar para as <a href="index.html">bandas brasileiras de punk rock e crossover thrash em destaque</a>.
+    </p>
+  </main>
+
+  <footer>
+    <p>© 2026 Fernando Martins. Todos os direitos reservados.</p>
+  </footer>
 </body>
 </html>

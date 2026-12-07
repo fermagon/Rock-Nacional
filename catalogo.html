@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo interativo de bandas brasileiras de punk rock, hardcore e crossover.">
+  <title>Catálogo de Bandas | Rock Nacional</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="global.js" defer></script>
+  <script src="catalogo.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="topo-controles">
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar entre tema claro e escuro">☀️ Tema Claro</button>
+    </div>
+    <img src="logo.webp" alt="Logotipo do site Rock Nacional" class="logo" width="850" height="250">
+    <nav class="menu" aria-label="Menu principal">
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="lista-menu">☰ Menu</button>
+      <ul id="lista-menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="estilos.html">Estilos</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container-catalogo">
+    <h1>► Catálogo Interativo do Underground</h1>
+
+    <section class="painel-controles" aria-label="Filtros do catálogo">
+      <div class="controle-grupo">
+        <label for="busca-texto">Buscar banda, cidade ou tag:</label>
+        <input type="search" id="busca-texto" placeholder="Ex: Uberaba, Punk, Protesto...">
+      </div>
+
+      <div class="controle-grupo">
+        <label for="ordenacao">Ordenar por:</label>
+        <select id="ordenacao">
+          <option value="nome-asc">Nome (A - Z)</option>
+          <option value="nome-desc">Nome (Z - A)</option>
+          <option value="ano-asc">Mais antigas primeiro</option>
+          <option value="ano-desc">Mais recentes primeiro</option>
+        </select>
+      </div>
+
+      <div class="controle-grupo checkbox-grupo">
+        <label for="apenas-favoritos">
+          <input type="checkbox" id="apenas-favoritos">
+          Mostrar apenas favoritos
+        </label>
+      </div>
+
+      <div class="controle-grupo-full">
+        <span class="label-filtros" id="label-estilos">Filtrar por estilo:</span>
+        <div id="filtros-categoria" class="botoes-filtro" role="group" aria-labelledby="label-estilos">
+          <button type="button" class="btn-filtro ativa" data-categoria="todas" aria-pressed="true">Todos os estilos</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="painel-resumo" aria-live="polite">
+      <p id="resumo-dados">Carregando estatísticas...</p>
+    </div>
+
+    <p id="contador-resultados" class="contador-acessivel" aria-live="polite"></p>
+
+    <div id="mensagem-erro" class="alerta-erro" role="alert" hidden></div>
+    <div id="mensagem-vazia" class="alerta-vazio" hidden>
+      Nenhuma banda encontrada com os filtros selecionados. Tente limpar a busca!
+    </div>
+
+    <section id="lista-bandas" class="grid-bandas" aria-label="Lista de bandas"></section>
+
+    <template id="template-banda">
+      <article class="card-banda">
+        <div class="card-topo">
+          <h2 class="banda-nome"></h2>
+          <button type="button" class="btn-favorito" aria-pressed="false">☆ Favoritar</button>
+        </div>
+        <p class="banda-categoria"></p>
+        <p class="banda-info"></p>
+        <p class="banda-status"></p>
+        <ul class="banda-tags"></ul>
+        <button type="button" class="btn-detalhes">Ver detalhes</button>
+      </article>
+    </template>
+
+    <dialog id="modal-detalhe" class="modal-banda">
+      <div class="modal-conteudo">
+        <div class="modal-topo">
+          <h2 id="modal-titulo"></h2>
+          <button type="button" id="btn-fechar-modal" class="btn-fechar" aria-label="Fechar detalhes">✕</button>
+        </div>
+        <img id="modal-img" src="logo.webp" alt="" class="modal-imagem" width="400" height="300">
+        <p id="modal-meta" class="modal-meta"></p>
+        <p id="modal-desc" class="modal-descricao"></p>
+      </div>
+    </dialog>
+  </main>
+
+  <footer>
+    <p>© 2026 Fernando Martins. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>

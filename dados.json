@@ -6,7 +6,9 @@
     "anoFormacao": 2014,
     "emAtividade": true,
     "tags": ["Uberaba", "Antirracismo", "Peso"],
-    "origem": { "cidade": "Uberaba", "estado": "MG" }
+    "origem": { "cidade": "Uberaba", "estado": "MG" },
+    "imagem": "black.webp",
+    "descricao": "Formada em Uberaba (MG) em 2014, mistura crossover thrash e hardcore com letras diretas contra o racismo e a desigualdade."
   },
   {
     "id": 2,
@@ -15,7 +17,9 @@
     "anoFormacao": 1981,
     "emAtividade": true,
     "tags": ["Clássico", "Hardcore", "Protesto"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "ratos.webp",
+    "descricao": "Pioneiros do punk rock e crossover thrash no Brasil desde 1981, com reconhecimento internacional e décadas de história."
   },
   {
     "id": 3,
@@ -24,7 +28,9 @@
     "anoFormacao": 2018,
     "emAtividade": true,
     "tags": ["Feminismo", "Underground", "Autoral"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "celulites.webp",
+    "descricao": "Banda feminina de punk rock autoral com letras engajadas no empoderamento feminino e crítica social."
   },
   {
     "id": 4,
@@ -33,7 +39,9 @@
     "anoFormacao": 2020,
     "emAtividade": true,
     "tags": ["Solo", "Cotidiano", "Melódico"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "ameba.webp",
+    "descricao": "Projeto solo do músico e compositor Fernando Ameba, unindo punk rock a temáticas do cotidiano."
   },
   {
     "id": 5,
@@ -42,7 +50,9 @@
     "anoFormacao": 1979,
     "emAtividade": true,
     "tags": ["Pioneiros", "Paz", "Ecologia"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "logo.webp",
+    "descricao": "Um dos pilares fundamentais do punk brasileiro, conhecida por suas mensagens pacifistas e ecológicas."
   },
   {
     "id": 6,
@@ -51,7 +61,9 @@
     "anoFormacao": 1982,
     "emAtividade": true,
     "tags": ["Sátira", "ABC Paulista", "Oi!"],
-    "origem": { "cidade": "Mauá", "estado": "SP" }
+    "origem": { "cidade": "Mauá", "estado": "SP" },
+    "imagem": "logo.webp",
+    "descricao": "Banda do ABC Paulista famosa pela irreverência, sátira política e hinos do punk nacional."
   },
   {
     "id": 7,
@@ -60,7 +72,9 @@
     "anoFormacao": 1991,
     "emAtividade": true,
     "tags": ["Política", "Melódico", "Capixaba"],
-    "origem": { "cidade": "Vitória", "estado": "ES" }
+    "origem": { "cidade": "Vitória", "estado": "ES" },
+    "imagem": "logo.webp",
+    "descricao": "Referência do hardcore melódico no Brasil, surgida em Vitória (ES) no início dos anos 1990."
   },
   {
     "id": 8,
@@ -69,7 +83,9 @@
     "anoFormacao": 2012,
     "emAtividade": true,
     "tags": ["Velocidade", "Baixada Santista", "Crítica"],
-    "origem": { "cidade": "Santos", "estado": "SP" }
+    "origem": { "cidade": "Santos", "estado": "SP" },
+    "imagem": "logo.webp",
+    "descricao": "Trio de Santos que combina thrash metal e punk hardcore em músicas rápidas e críticas."
   },
   {
     "id": 9,
@@ -78,7 +94,9 @@
     "anoFormacao": 1995,
     "emAtividade": true,
     "tags": ["Humor", "Velocidade", "Vila Velha"],
-    "origem": { "cidade": "Vila Velha", "estado": "ES" }
+    "origem": { "cidade": "Vila Velha", "estado": "ES" },
+    "imagem": "logo.webp",
+    "descricao": "Banda capixaba de hardcore punk conhecida pela velocidade extrema e letras bem-humoradas."
   },
   {
     "id": 10,
@@ -87,7 +105,9 @@
     "anoFormacao": 1981,
     "emAtividade": true,
     "tags": ["Pioneiros", "Pós-Punk", "Clássico"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "logo.webp",
+    "descricao": "Banda histórica da primeira geração do punk paulista, liderada por Clemente Nascimento."
   },
   {
     "id": 11,
@@ -96,7 +116,9 @@
     "anoFormacao": 1982,
     "emAtividade": true,
     "tags": ["Feminino", "Vanguarda", "Underground"],
-    "origem": { "cidade": "São Paulo", "estado": "SP" }
+    "origem": { "cidade": "São Paulo", "estado": "SP" },
+    "imagem": "logo.webp",
+    "descricao": "Quarteto feminino fundamental do pós-punk brasileiro, com linhas de baixo marcantes e estética vanguardista."
   },
   {
     "id": 12,
@@ -105,6 +127,8 @@
     "anoFormacao": 1993,
     "emAtividade": true,
     "tags": ["Cerrado", "Rápido", "Sátira"],
-    "origem": { "cidade": "Brasília", "estado": "DF" }
+    "origem": { "cidade": "Brasília", "estado": "DF" },
+    "imagem": "logo.webp",
+    "descricao": "Expoente do crossover hardcore de Brasília, misturando velocidade, humor ácido e crítica social."
   }
 ]
