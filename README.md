@@ -10,7 +10,7 @@ Projeto de HTML, CSS e JavaScript desenvolvido para a disciplina de Linguagem de
 ## Páginas do Projeto
 * **Início (`index.html`):** Página principal com destaques de bandas brasileiras da cena underground, alternância de tema e dados estruturados (Schema.org).
 * **Estilos (`estilos.html`):** Tabela cronológica com décadas, características e bandas representativas do rock.
-* **Catálogo (`bandas.html`):** Catálogo interativo alimentado por JSON externo, com busca, botões de filtro por estilo, ordenação, estatísticas dinâmicas, favoritos e modal de detalhes.
+* **Catálogo (`catalogo.html`):** Catálogo interativo alimentado por JSON externo, com busca, botões de filtro por estilo, ordenação, estatísticas dinâmicas, favoritos e modal de detalhes.
 * **Contato (`contato.html`):** Formulário interativo com validação nativa e customizada em tempo real.
 
 ---
