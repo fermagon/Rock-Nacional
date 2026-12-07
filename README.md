@@ -73,4 +73,4 @@ Rock-Nacional/
 <img width="781" height="163" alt="Lighthouse depois das otimizações" src="https://github.com/user-attachments/assets/1032d47a-cd80-4696-afdf-dafa82d91c78" />
 
 ### Validação de Dados Estruturados (Schema.org / JSON-LD)
-<img width="1920" height="874" alt="Validação Schema.org CollectionPage sem erros" src="https://github.com" />
+<img width="1920" height="874" alt="aprovado" src="https://github.com/user-attachments/assets/84631614-90c5-44d1-8e77-b992500e7168" />
