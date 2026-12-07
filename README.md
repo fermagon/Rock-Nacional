@@ -41,7 +41,7 @@ Projeto de HTML, CSS e JavaScript desenvolvido para a disciplina de Linguagem de
 Rock-Nacional/
 ├── index.html       # Página inicial
 ├── estilos.html     # Linha do tempo dos estilos
-├── bandas.html      # Catálogo interativo e modal <dialog>
+├── catalogo.html      # Catálogo interativo e modal <dialog>
 ├── contato.html     # Formulário de contato com validação
 ├── style.css        # Folha de estilos global, variáveis de tema e responsividade
 ├── global.js        # Controle do menu responsivo e tema claro/escuro
